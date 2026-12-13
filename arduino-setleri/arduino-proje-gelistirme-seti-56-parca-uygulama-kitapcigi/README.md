@@ -6,22 +6,22 @@ Bu yazı, Arduino Proje ve Uygulama Geliştirme Seti (56 Parça) ile birlikte g�
 
 ## Örnekler
 
-1. [Arduino kodu](01-arduino-kodu/01-arduino-kodu.ino)
-2. [Arduino kodu](02-arduino-kodu/02-arduino-kodu.ino)
-3. [Arduino kodu](03-arduino-kodu/03-arduino-kodu.ino)
-4. [Arduino kodu](04-arduino-kodu/04-arduino-kodu.ino)
-5. [Arduino kodu](05-arduino-kodu/05-arduino-kodu.ino)
-6. [Arduino kodu](06-arduino-kodu/06-arduino-kodu.ino)
-7. [Arduino kodu](07-arduino-kodu/07-arduino-kodu.ino)
-8. [Arduino kodu](08-arduino-kodu/08-arduino-kodu.ino)
-9. [Arduino kodu](09-arduino-kodu/09-arduino-kodu.ino)
-10. [Arduino kodu](10-arduino-kodu/10-arduino-kodu.ino)
-11. [Arduino kodu](11-arduino-kodu/11-arduino-kodu.ino)
-12. [Arduino kodu](12-arduino-kodu/12-arduino-kodu.ino)
-13. [Arduino kodu](13-arduino-kodu/13-arduino-kodu.ino)
-14. [Arduino kodu](14-arduino-kodu/14-arduino-kodu.ino)
-15. [Arduino kodu](15-arduino-kodu/15-arduino-kodu.ino)
-16. [Arduino kodu](16-arduino-kodu/16-arduino-kodu.ino)
+1. [Örnek 1: LED Yakıp Söndürme](01-ornek-1-led-yakip-sondurme/01-ornek-1-led-yakip-sondurme.ino)
+2. [Örnek 2: Butonla LED Kontrolü](02-ornek-2-butonla-led-kontrolu/02-ornek-2-butonla-led-kontrolu.ino)
+3. [Örnek 3: Potansiyometreyle Işık Ayarı](03-ornek-3-potansiyometreyle-isik-ayari/03-ornek-3-potansiyometreyle-isik-ayari.ino)
+4. [Örnek 4: Otomatik Gece Lambası](04-ornek-4-otomatik-gece-lambasi/04-ornek-4-otomatik-gece-lambasi.ino)
+5. [Örnek 5: Dijital Termometre (NTC)](05-ornek-5-dijital-termometre-ntc/05-ornek-5-dijital-termometre-ntc.ino)
+6. [Örnek 6: Kapı Zili](06-ornek-6-kapi-zili/06-ornek-6-kapi-zili.ino)
+7. [Örnek 7: RGB LED ile Renkler](07-ornek-7-rgb-led-ile-renkler/07-ornek-7-rgb-led-ile-renkler.ino)
+8. [Örnek 8: Ultrasonik Mesafe Ölçer](08-ornek-8-ultrasonik-mesafe-olcer/08-ornek-8-ultrasonik-mesafe-olcer.ino)
+9. [Örnek 9: Park Sensörü](09-ornek-9-park-sensoru/09-ornek-9-park-sensoru.ino)
+10. [Örnek 10: Sıcaklık ve Nem Ölçer (DHT11)](10-ornek-10-sicaklik-ve-nem-olcer-dht11/10-ornek-10-sicaklik-ve-nem-olcer-dht11.ino)
+11. [Örnek 11: Servo Motor ile Tarama](11-ornek-11-servo-motor-ile-tarama/11-ornek-11-servo-motor-ile-tarama.ino)
+12. [Örnek 12: Potansiyometre ile Servo Kontrolü](12-ornek-12-potansiyometre-ile-servo-kontro/12-ornek-12-potansiyometre-ile-servo-kontro.ino)
+13. [Bilgi notları](13-bilgi-notlari/13-bilgi-notlari.ino)
+14. [Örnek 14: Kumandayla LED Kontrolü](14-ornek-14-kumandayla-led-kontrolu/14-ornek-14-kumandayla-led-kontrolu.ino)
+15. [Örnek 15: RFID Kart Numarası Okuma](15-ornek-15-rfid-kart-numarasi-okuma/15-ornek-15-rfid-kart-numarasi-okuma.ino)
+16. [Örnek 16: Kartlı Kapı Kilidi](16-ornek-16-kartli-kapi-kilidi/16-ornek-16-kartli-kapi-kilidi.ino)
 
 ## Malzemeler
 

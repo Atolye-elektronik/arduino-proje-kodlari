@@ -6,9 +6,9 @@ Bir ultrasonik sensör ve bir servo motorla iki ayrı proje yapılabilir. Radar 
 
 ## Örnekler
 
-1. [Arduino Kodu](01-arduino-kodu/01-arduino-kodu.ino)
-2. [Arduino Kodu](02-arduino-kodu/02-arduino-kodu.ino)
-3. [Arduino Kodu](03-arduino-kodu/03-arduino-kodu.ino)
+1. [Radar](01-radar/01-radar.ino)
+2. [Radar Ekranı (Processing)](02-radar-ekrani-processing/02-radar-ekrani-processing.pde) — bilgisayarda [Processing](https://processing.org) ile çalışır
+3. [Akilli Çöp Kutusu](03-akilli-cop-kutusu/03-akilli-cop-kutusu.ino)
 
 ## Malzemeler
 

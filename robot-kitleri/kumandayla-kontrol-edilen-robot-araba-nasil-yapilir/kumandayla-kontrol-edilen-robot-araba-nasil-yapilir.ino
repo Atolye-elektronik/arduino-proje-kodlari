@@ -3,10 +3,22 @@
 #include <IRremote.hpp>
 
 #define IR_PIN 11
-#define IN1 5
-#define IN2 6
-#define IN3 9
-#define IN4 10
+
+#define IN1 4   // Sol motor (Motor A) yön 1
+#define IN2 7   // Sol motor (Motor A) yön 2
+#define IN3 8   // Sağ motor (Motor B) yön 1
+#define IN4 9   // Sağ motor (Motor B) yön 2
+
+// Motor Hiz Pinleri (PWM)
+#define ENA 5
+#define ENB 6
+
+const int HIZ = 160; // 200 altı dengeli hız
+
+// Tuş bırakıldıktan sonra bu süre (ms) içinde yeni sinyal gelmezse durur
+const unsigned long DURMA_GECIKMESI_MS = 250;
+unsigned long sonKomutZamani = 0;
+bool hareketVar = false;
 
 // Kitteki 17 tuşlu kumandanın komut kodları
 // (farklı kumandada Seri Monitör'deki "Komut" değerini yaz)
@@ -16,32 +28,107 @@
 #define KOD_SAG    0x5A   // sağ ok
 #define KOD_DUR    0x1C   // OK tuşu
 
-void ileri() { digitalWrite(IN1,HIGH); digitalWrite(IN2,LOW); digitalWrite(IN3,HIGH); digitalWrite(IN4,LOW); }
-void geri()  { digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH); digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH); }
-void sola()  { digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH); digitalWrite(IN3,HIGH); digitalWrite(IN4,LOW); }
-void saga()  { digitalWrite(IN1,HIGH); digitalWrite(IN2,LOW);  digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH); }
-void dur()   { digitalWrite(IN1,LOW);  digitalWrite(IN2,LOW);  digitalWrite(IN3,LOW);  digitalWrite(IN4,LOW); }
+void hizVer() {
+  analogWrite(ENA, HIZ);
+  analogWrite(ENB, HIZ);
+}
+
+void ileri() {
+  hizVer();
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  hareketVar = true;
+}
+
+void geri() {
+  hizVer();
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  hareketVar = true;
+}
+
+void sola() {
+  hizVer();
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
+  hareketVar = true;
+}
+
+void saga() {
+  hizVer();
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+  hareketVar = true;
+}
+
+void dur() {
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, HIGH);
+  analogWrite(ENA, 0);
+  analogWrite(ENB, 0);
+  hareketVar = false;
+}
 
 void setup() {
   Serial.begin(9600);
   IrReceiver.begin(IR_PIN, ENABLE_LED_FEEDBACK); // tuşa basınca karttaki L ledi yanar
-  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+
   dur();
 }
 
 void loop() {
   if (IrReceiver.decode()) {
     uint8_t komut = IrReceiver.decodedIRData.command;
-    Serial.print("Komut: 0x");
-    Serial.println(komut, HEX);
-    switch (komut) {
-      case KOD_ILERI: ileri(); break;
-      case KOD_GERI:  geri();  break;
-      case KOD_SOL:   sola();  break;
-      case KOD_SAG:   saga();  break;
-      case KOD_DUR:   dur();   break;
+    bool tekrar = (IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT) != 0;
+
+    if (!tekrar) {
+      Serial.print("Komut: 0x");
+      Serial.println(komut, HEX);
     }
+
+    switch (komut) {
+      case KOD_ILERI:
+        ileri();
+        sonKomutZamani = millis();
+        break;
+      case KOD_GERI:
+        geri();
+        sonKomutZamani = millis();
+        break;
+      case KOD_SOL:
+        sola();
+        sonKomutZamani = millis();
+        break;
+      case KOD_SAG:
+        saga();
+        sonKomutZamani = millis();
+        break;
+      case KOD_DUR:
+        dur();
+        break;
+    }
+
     IrReceiver.resume(); // sonraki tuşa hazırlan
+  }
+
+  if (hareketVar && (millis() - sonKomutZamani >= DURMA_GECIKMESI_MS)) {
+    dur();
   }
 }

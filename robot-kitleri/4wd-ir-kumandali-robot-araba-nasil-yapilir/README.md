@@ -7,6 +7,17 @@
 ## Kod
 [`4wd-ir-kumandali-robot-araba-nasil-yapilir.ino`](4wd-ir-kumandali-robot-araba-nasil-yapilir.ino) — Arduino IDE ile açıp kartı seçerek yükleyin.
 
+## Bağlantı (14.12.2026 güncel pinler)
+
+| Parça | Arduino |
+|---|---|
+| L298N ENA / ENB (jumper'ları çıkarın) | D5 / D6 (PWM hız) |
+| L298N IN1 / IN2 (sol motor) | D4 / D7 |
+| L298N IN3 / IN4 (sağ motor) | D8 / D9 |
+| IR alıcı OUT | D11 (VCC→5V, GND→GND; ters bağlamayın) |
+
+Gerekli kütüphane: **IRremote 4.x**. Ayarlar: `HIZ = 160` (halıda/zayıf pilde 180-200), `DURMA_GECIKMESI_MS = 250` (kesik kesik gidiyorsa 300-350, geç duruyorsa 200).
+
 ## Malzemeler
 
 - [4WD IR Kumandalı Robot Araba Kiti](https://atolyeelektronik.com/products/4wd-ir-kumandali-robot-araba-kiti-18650-pil-yuvali-arduino-motor-surucu-kumanda-jumper-kablo-hediyeli)

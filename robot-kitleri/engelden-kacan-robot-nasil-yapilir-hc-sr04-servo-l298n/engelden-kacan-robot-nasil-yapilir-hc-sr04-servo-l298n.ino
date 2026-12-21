@@ -6,7 +6,7 @@
 #define IN1 4
 #define IN2 7
 #define IN3 8
-#define IN4 12
+#define IN4 9
 
 // Motor Hiz Pinleri (PWM)
 #define ENA 5

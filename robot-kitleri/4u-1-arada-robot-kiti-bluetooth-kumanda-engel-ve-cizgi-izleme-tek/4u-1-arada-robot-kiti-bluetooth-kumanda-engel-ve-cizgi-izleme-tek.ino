@@ -1,6 +1,6 @@
 // 4'ü 1 Arada Robot - Bluetooth + IR Kumanda + Engelden Kaçma + Çizgi İzleme
 // Atölye Elektronik - IRremote 4.x sürümü için
-// L298N: ENA=5, ENB=6 (PWM hız, ENA/ENB jumper'ları çıkarılır) | IN1=4, IN2=7, IN3=8, IN4=12
+// L298N: ENA=5, ENB=6 (PWM hız, ENA/ENB jumper'ları çıkarılır) | IN1=4, IN2=7, IN3=8, IN4=9
 // HC-06: D0/D1 | IR: D11 | HC-SR04: TRIG A0, ECHO A1 | Servo: D3 | Çizgi: A2-A5
 #include <IRremote.hpp>
 #include <Servo.h>
@@ -8,7 +8,7 @@
 #define IN1 4    // Sol motor (Motor A)
 #define IN2 7
 #define IN3 8    // Sağ motor (Motor B)
-#define IN4 12
+#define IN4 9
 #define ENA 5    // Sol motor hız (PWM)
 #define ENB 6    // Sağ motor hız (PWM)
 #define IR_PIN 11

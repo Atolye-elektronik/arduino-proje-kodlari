@@ -4,10 +4,10 @@
 
 #define IR_PIN 11
 
-#define IN1 4   // Sol motor (Motor A) yön 1
-#define IN2 7   // Sol motor (Motor A) yön 2
-#define IN3 8   // Sağ motor (Motor B) yön 1
-#define IN4 9   // Sağ motor (Motor B) yön 2
+#define IN1 4   // Motor A (OUT1-OUT2) yön 1
+#define IN2 7   // Motor A (OUT1-OUT2) yön 2
+#define IN3 8   // Motor B (OUT3-OUT4) yön 1
+#define IN4 9   // Motor B (OUT3-OUT4) yön 2
 
 // Motor Hiz Pinleri (PWM)
 #define ENA 5
@@ -53,19 +53,19 @@ void geri() {
 
 void sola() {
   hizVer();
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
   hareketVar = true;
 }
 
 void saga() {
   hizVer();
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, HIGH);
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
   hareketVar = true;
 }
 

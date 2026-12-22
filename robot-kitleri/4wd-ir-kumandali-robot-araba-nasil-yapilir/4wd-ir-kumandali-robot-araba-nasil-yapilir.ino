@@ -14,7 +14,11 @@
 #define ENA 5
 #define ENB 6
 
-const int HIZ = 160; // 200 altı dengeli hız
+// Hız (0-255). Kumandada # tuşu hızlandırır, * tuşu yavaşlatır.
+int hiz = 160;            // açılıştaki hız, 200 altı dengeli
+const int HIZ_MIN = 100;  // bunun altında motorlar dönmeyebilir
+const int HIZ_MAX = 255;
+const int HIZ_ADIM = 20;  // her basışta değişim
 
 // Tuş bırakıldıktan sonra bu süre (ms) içinde yeni sinyal gelmezse durur
 const unsigned long DURMA_GECIKMESI_MS = 250;
@@ -28,10 +32,19 @@ bool hareketVar = false;
 #define KOD_SOL    0x08   // sol ok
 #define KOD_SAG    0x5A   // sağ ok
 #define KOD_DUR    0x1C   // OK tuşu
+#define KOD_HIZLI  0x0D   // # tuşu: hızlandır
+#define KOD_YAVAS  0x16   // * tuşu: yavaşlat
 
 void hizVer() {
-  analogWrite(ENA, HIZ);
-  analogWrite(ENB, HIZ);
+  analogWrite(ENA, hiz);
+  analogWrite(ENB, hiz);
+}
+
+void hizDegistir(int fark) {
+  hiz = constrain(hiz + fark, HIZ_MIN, HIZ_MAX);
+  if (hareketVar) hizVer(); // giderken de hemen uygula
+  Serial.print("Hiz: ");
+  Serial.println(hiz);
 }
 
 void ileri() {
@@ -123,6 +136,12 @@ void loop() {
         break;
       case KOD_DUR:
         dur();
+        break;
+      case KOD_HIZLI:
+        if (!tekrar) hizDegistir(HIZ_ADIM); // basılı tutunca tekrar etmez
+        break;
+      case KOD_YAVAS:
+        if (!tekrar) hizDegistir(-HIZ_ADIM);
         break;
     }
 

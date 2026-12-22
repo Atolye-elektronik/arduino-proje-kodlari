@@ -36,8 +36,8 @@ int mevcutServoAci = 90;
 void hizAta(int solHiz, int sagHiz) {
   solHiz = constrain(solHiz, 0, 255);
   sagHiz = constrain(sagHiz, 0, 255);
-  analogWrite(ENA, solHiz);
-  analogWrite(ENB, sagHiz);
+  analogWrite(ENA, sagHiz);   // Motor A (OUT1-OUT2) = SAĞ
+  analogWrite(ENB, solHiz);   // Motor B (OUT3-OUT4) = SOL
 }
 
 void servoTara(int hedefAci) {
@@ -97,14 +97,14 @@ void geri() {
 
 void sola() {
   hizAta(DONUS_HIZ, DONUS_HIZ);
-  digitalWrite(IN1, LOW);  digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
+  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);  digitalWrite(IN4, HIGH);
 }
 
 void saga() {
   hizAta(DONUS_HIZ, DONUS_HIZ);
-  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
-  digitalWrite(IN3, LOW);  digitalWrite(IN4, HIGH);
+  digitalWrite(IN1, LOW);  digitalWrite(IN2, HIGH);
+  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
 }
 
 void dur() {

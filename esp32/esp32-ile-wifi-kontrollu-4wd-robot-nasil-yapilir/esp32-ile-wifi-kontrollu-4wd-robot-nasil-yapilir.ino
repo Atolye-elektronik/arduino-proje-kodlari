@@ -77,8 +77,8 @@ void motor(int en, int a, int b, int deger) {
 }
 
 void sur(int sol, int sag) {
-  motor(ENA, IN1, IN2, sol);
-  motor(ENB, IN3, IN4, sag);
+  motor(ENA, IN1, IN2, sag);   // Motor A (OUT1-OUT2) = SAĞ
+  motor(ENB, IN3, IN4, sol);   // Motor B (OUT3-OUT4) = SOL
 }
 
 int mesafeOlc() {

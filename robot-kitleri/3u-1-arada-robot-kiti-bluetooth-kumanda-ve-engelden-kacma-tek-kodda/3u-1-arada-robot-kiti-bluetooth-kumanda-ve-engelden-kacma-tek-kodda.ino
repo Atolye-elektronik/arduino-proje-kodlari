@@ -5,12 +5,12 @@
 #include <IRremote.hpp>
 #include <Servo.h>
 
-#define IN1 4    // Sol motor (Motor A)
+#define IN1 4    // Sağ motor (Motor A, OUT1-OUT2)
 #define IN2 7
-#define IN3 8    // Sağ motor (Motor B)
+#define IN3 8    // Sol motor (Motor B, OUT3-OUT4)
 #define IN4 9
-#define ENA 5    // Sol motor hız (PWM)
-#define ENB 6    // Sağ motor hız (PWM)
+#define ENA 5    // Sağ motor hız (PWM)
+#define ENB 6    // Sol motor hız (PWM)
 #define IR_PIN 11
 #define TRIG A0
 #define ECHO A1
@@ -48,8 +48,8 @@ void yon(int a, int b, int c, int d) {
 }
 void ileri(int h) { hiz(h); yon(HIGH, LOW, HIGH, LOW); }
 void geri(int h)  { hiz(h); yon(LOW, HIGH, LOW, HIGH); }
-void sola(int h)  { hiz(h); yon(LOW, HIGH, HIGH, LOW); }
-void saga(int h)  { hiz(h); yon(HIGH, LOW, LOW, HIGH); }
+void sola(int h)  { hiz(h); yon(HIGH, LOW, LOW, HIGH); }
+void saga(int h)  { hiz(h); yon(LOW, HIGH, HIGH, LOW); }
 void dur()        { hiz(0); yon(LOW, LOW, LOW, LOW); }
 
 void servoTara(int hedef) {

@@ -2,12 +2,12 @@
 // 4 kanal çizgi sensörü (S1 en sol ... S4 en sağ) + L298N + 2 DC motor
 // Ek kütüphane gerekmez.
 
-#define IN1 4    // Sol motor (Motor A) yön
+#define IN1 4    // Sağ motor (Motor A, OUT1-OUT2) yön
 #define IN2 7
-#define IN3 8    // Sağ motor (Motor B) yön
+#define IN3 8    // Sol motor (Motor B, OUT3-OUT4) yön
 #define IN4 9
-#define ENA 5    // Sol motor hız (PWM)
-#define ENB 6    // Sağ motor hız (PWM)
+#define ENA 5    // Sağ motor hız (PWM)
+#define ENB 6    // Sol motor hız (PWM)
 
 #define S1 A0    // en sol prob
 #define S2 A1    // orta sol
@@ -26,10 +26,10 @@ int sonYon = 0;    // çizgi kaybolursa: -1 sola, 1 sağa ara
 
 // sol / sag: -255 ... 255 (eksi = geri)
 void motor(int sol, int sag) {
-  digitalWrite(IN1, sol > 0); digitalWrite(IN2, sol < 0);
-  digitalWrite(IN3, sag > 0); digitalWrite(IN4, sag < 0);
-  analogWrite(ENA, abs(sol));
-  analogWrite(ENB, abs(sag));
+  digitalWrite(IN1, sag > 0); digitalWrite(IN2, sag < 0);
+  digitalWrite(IN3, sol > 0); digitalWrite(IN4, sol < 0);
+  analogWrite(ENA, abs(sag));
+  analogWrite(ENB, abs(sol));
 }
 
 bool siyahMi(int pin) { return digitalRead(pin) == SIYAH; }

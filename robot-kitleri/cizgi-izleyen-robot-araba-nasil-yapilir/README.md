@@ -5,7 +5,10 @@
 **Bağlantı şeması, malzeme listesi ve adım adım anlatım:** [Çizgi İzleyen Robot Araba Nasıl Yapılır?](https://atolyeelektronik.com/blogs/haberler/cizgi-izleyen-robot-araba-nasil-yapilir)
 
 ## Kod
-[`cizgi-izleyen-robot-araba-nasil-yapilir.ino`](cizgi-izleyen-robot-araba-nasil-yapilir.ino) — Arduino IDE ile açıp kartı seçerek yükleyin.
+- **Beyaz zemin, siyah bant:** [`cizgi-izleyen-robot-araba-nasil-yapilir.ino`](cizgi-izleyen-robot-araba-nasil-yapilir.ino)
+- **Siyah zemin, beyaz bant:** [`siyah-zemin-beyaz-bant.ino`](siyah-zemin-beyaz-bant/siyah-zemin-beyaz-bant.ino)
+
+Pistine uygun dosyayı Arduino IDE ile açıp kartı seçerek yükleyin. İki kodun bağlantısı aynıdır. Çizgi sensörü motorların olduğu uca takılır, robot o yöne doğru gider.
 
 ## Malzemeler
 

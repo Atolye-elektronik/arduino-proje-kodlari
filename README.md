@@ -24,7 +24,7 @@ Her klasörde `.ino` dosyası ve bağlantı şemasının bulunduğu anlatım say
 | [Bluetooth ile Kontrol Edilen Robot Nasıl Yapılır?](robot-kitleri/bluetooth-ile-kontrol-edilen-robot-nasil-yapilir) | 1 |
 | [Kumandayla Kontrol Edilen Robot Araba Nasıl Yapılır?](robot-kitleri/kumandayla-kontrol-edilen-robot-araba-nasil-yapilir) | 1 |
 | [Servolu Engelden Kaçan Robot Nasıl Yapılır? (HC-SR04 + Servo + L298N)](robot-kitleri/engelden-kacan-robot-nasil-yapilir-hc-sr04-servo-l298n) | 1 |
-| [Çizgi İzleyen Robot Araba Nasıl Yapılır?](robot-kitleri/cizgi-izleyen-robot-araba-nasil-yapilir) | 1 |
+| [Çizgi İzleyen Robot Araba Nasıl Yapılır?](robot-kitleri/cizgi-izleyen-robot-araba-nasil-yapilir) | 2 |
 
 ## Hazır Proje Kitleri (Arduino)
 
